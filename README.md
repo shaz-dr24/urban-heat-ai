@@ -1,80 +1,104 @@
-🌡️ Urban Heat AI Platform
+# 🌡️ Urban Heat AI Platform
 
-An AI-powered Urban Heat Island Monitoring, Prediction, and Mitigation System designed to analyze heat risk across cities and provide actionable insights, forecasts, and safety recommendations.
+An **AI-powered Urban Heat Island Monitoring, Prediction, and Mitigation System** designed to analyze heat risk across cities and provide actionable insights, forecasts, and safety recommendations.
 
-📌 Overview
+---
+
+## 📌 Overview
 
 Urban areas experience extreme heat due to:
 
-Dense buildings 🏙️
-Low vegetation 🌳
-High human activity 🚶
+* Dense buildings 🏙️
+* Low vegetation 🌳
+* High human activity 🚶
 
 This platform helps:
 
-🔍 Detect heat zones
-📊 Predict future heat trends
-🗺️ Generate city-wide heatmaps
-🧠 Provide smart cooling recommendations
-👷 Ensure worker safety
+* 🔍 Detect heat zones
+* 📊 Predict future heat trends
+* 🗺️ Generate city-wide heatmaps
+* 🧠 Provide smart cooling recommendations
+* 👷 Ensure worker safety
 
-🚀 Key Features
+---
 
-🔥 Heat Risk Detection
+## 🚀 Key Features
 
-Uses temperature, humidity, vegetation, and urban density
-Calculates heat index + risk score
-Classifies into:
-🟢 Normal
-🟡 Caution
-🟠 Danger
-🔴 Extreme
+### 🔥 Heat Risk Detection
 
-🧠 AI-Based Heat Zone Clustering
+* Uses temperature, humidity, vegetation, and urban density
+* Calculates **heat index + risk score**
+* Classifies into:
 
-Uses KMeans clustering
-Identifies:
-Normal zones
-Warm zones
-Heat Islands
-Severe Heat Islands
+  * 🟢 Normal
+  * 🟡 Caution
+  * 🟠 Danger
+  * 🔴 Extreme
 
-📊 City Heatmap (Parallel Processing ⚡)
+---
 
-Generates heat data for multiple locations
-Uses multithreading for high performance
-Returns large-scale city insights
+### 🧠 AI-Based Heat Zone Clustering
 
-📍 Address-Based Heat Detection
+* Uses **KMeans clustering**
+* Identifies:
 
-Convert address → coordinates (OpenStreetMap)
-Generate dense grid around location
-Simulate micro heat variations
+  * Normal zones
+  * Warm zones
+  * Heat Islands
+  * Severe Heat Islands
 
-⏳ Future Heat Forecasting
+---
+
+### 📊 City Heatmap (Parallel Processing ⚡)
+
+* Generates heat data for multiple locations
+* Uses **multithreading** for high performance
+* Returns large-scale city insights
+
+---
+
+### 📍 Address-Based Heat Detection
+
+* Convert address → coordinates (OpenStreetMap)
+* Generate dense grid around location
+* Simulate micro heat variations
+
+---
+
+### ⏳ Future Heat Forecasting
 
 Predicts:
-Tomorrow temperature
-Next week trend
+
+* Tomorrow temperature
+* Next week trend
+
 Detects:
-Increasing heat 📈
-Stable conditions ➖
-Decreasing heat 📉
 
-🧠 Smart Recommendations Engine
+* Increasing heat 📈
+* Stable conditions ➖
+* Decreasing heat 📉
 
-Immediate actions 🚨
-Short-term solutions 🏗️
-Long-term urban planning 🌱
+---
 
-👷 Worker Safety Module
+### 🧠 Smart Recommendations Engine
 
-Safe working hours
-Water intake guidance
-Work-rest cycles
+* Immediate actions 🚨
+* Short-term solutions 🏗️
+* Long-term urban planning 🌱
 
-🏗️ System Architecture
+---
 
+### 👷 Worker Safety Module
+
+* Safe working hours
+* Water intake guidance
+* Work-rest cycles
+
+---
+
+## 🏗️ System Architecture
+
+```
 User Request
      ↓
 FastAPI Backend
@@ -90,21 +114,29 @@ AI Models (KMeans / Prediction)
 Recommendation Engine
      ↓
 JSON Response
+```
 
-⚙️ Tech Stack
+---
 
-Backend: FastAPI
-Machine Learning:
-KMeans (Clustering)
-Random Forest (Prediction)
-Data Processing: Pandas, NumPy
-API Integration:
-OpenWeatherMap
-OpenStreetMap (Geocoding)
-Parallel Processing: ThreadPoolExecutor
+## ⚙️ Tech Stack
 
-📁 Project Structure
+* **Backend:** FastAPI
+* **Machine Learning:**
 
+  * KMeans (Clustering)
+  * Random Forest (Prediction)
+* **Data Processing:** Pandas, NumPy
+* **API Integration:**
+
+  * OpenWeatherMap
+  * OpenStreetMap (Geocoding)
+* **Parallel Processing:** ThreadPoolExecutor
+
+---
+
+## 📁 Project Structure
+
+```
 backend/
 │
 ├── routes/
@@ -130,46 +162,69 @@ backend/
 │   └── new_delhi_locations.csv
 │
 └── main.py
+```
 
-📡 API Endpoints
+---
 
-🔹 Heatmap (City-Wide)
+## 📡 API Endpoints
 
+### 🔹 Heatmap (City-Wide)
+
+```
 GET /heatmap?city=chennai
+```
 
-🔹 Address-Based Heat Detection
+### 🔹 Address-Based Heat Detection
 
+```
 GET /address_heat?address=Chennai Marina Beach
+```
 
-🔹 Heat Prediction
+### 🔹 Heat Prediction
 
+```
 GET /prediction
+```
 
-🔹 Heat Forecast
+### 🔹 Heat Forecast
 
+```
 GET /forecast?lat=13.08&lon=80.27
+```
 
-🔹 Smart Recommendations
+### 🔹 Smart Recommendations
 
+```
 GET /recommendation?temp=40&humidity=70&vegetation=0.2
+```
 
-🧠 Core Logic Highlights
+---
 
-🌡️ Heat Index (NOAA Formula)
+## 🧠 Core Logic Highlights
+
+### 🌡️ Heat Index (NOAA Formula)
+
 Used for real human comfort estimation
 
-📊 Risk Score Calculation
-Combines:
-Temperature
-Humidity
-Vegetation
-Building Density
+### 📊 Risk Score Calculation
 
-🌄 Smart Adjustments
+Combines:
+
+* Temperature
+* Humidity
+* Vegetation
+* Building Density
+
+### 🌄 Smart Adjustments
+
 Detects hill stations (Ooty, Kodaikanal)
 Automatically reduces temperature impact
 
-📊 Example Output
+---
+
+## 📊 Example Output
+
+```json
 {
   "temperature": 40,
   "humidity": 70,
@@ -178,50 +233,84 @@ Automatically reduces temperature impact
   "risk_level": "Extreme",
   "color": "red"
 }
+```
 
-🚀 Setup Instructions
+---
 
-1️⃣ Clone Repository
+## 🚀 Setup Instructions
+
+### 1️⃣ Clone Repository
+
+```bash
 git clone https://github.com/your-username/urban-heat-ai.git
 cd urban-heat-ai/backend
+```
 
-2️⃣ Create Virtual Environment
+### 2️⃣ Create Virtual Environment
+
+```bash
 python -m venv venv
 venv\Scripts\activate
+```
 
-3️⃣ Install Dependencies
+### 3️⃣ Install Dependencies
+
+```bash
 pip install -r requirements.txt
+```
 
-4️⃣ Add API Key
+### 4️⃣ Add API Key
 
 Update in:
 
+```
 utils/weather_fetch.py
+```
+
+```python
 API_KEY = "your_openweathermap_api_key"
-5️⃣ Run Server
+```
+
+### 5️⃣ Run Server
+
+```bash
 uvicorn main:app --reload
-6️⃣ Open API Docs
+```
+
+### 6️⃣ Open API Docs
+
+```
 http://127.0.0.1:8000/docs
+```
 
-📈 Future Enhancements
+---
 
-📱 Mobile App Integration
-🗺️ Interactive Heat Map (Leaflet / Mapbox)
-🤖 Deep Learning Models
-📡 IoT Sensor Integration
-🔔 Real-time Heat Alerts
-👨‍💻 Author
+## 📈 Future Enhancements
 
-Developed as part of an AI-based Urban Heat Intelligence System
+* 📱 Mobile App Integration
+* 🗺️ Interactive Heat Map (Leaflet / Mapbox)
+* 🤖 Deep Learning Models
+* 📡 IoT Sensor Integration
+* 🔔 Real-time Heat Alerts
 
-📜 License
+---
 
-This project is open-source under the MIT License.
+## 👨‍💻 Author
 
-⭐ Support
+Developed as part of an **AI-based Urban Heat Intelligence System**
+
+---
+
+## 📜 License
+
+This project is open-source under the **MIT License**
+
+---
+
+## ⭐ Support
 
 If you like this project:
 
-⭐ Star the repo
-🍴 Fork it
-🚀 Contribute
+* ⭐ Star the repo
+* 🍴 Fork it
+* 🚀 Contribute
